@@ -1,0 +1,144 @@
+# Generate a professional AML/CTF & Sanctions Policy PDF using reportlab platypus
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.units import inch
+from reportlab.lib import colors
+
+file_path = "/mnt/data/BeautyGoXpress_AML_CTF_Sanctions_Policy.pdf"
+
+styles = getSampleStyleSheet()
+title = ParagraphStyle('Title', parent=styles['Title'], spaceAfter=20)
+heading = ParagraphStyle('Heading', parent=styles['Heading2'], spaceAfter=10)
+body = ParagraphStyle('Body', parent=styles['BodyText'], spaceAfter=8)
+
+story = []
+
+story.append(Paragraph("AML, CTF and Sanctions Policy and Procedures Manual", title))
+story.append(Paragraph("Company: BEAUTYGOXPRESS IMPORT AND EXPORT LIMITED", body))
+story.append(Paragraph("Prepared for: Payment Wallet / WeChat Pay Service Provider Compliance Submission", body))
+story.append(Spacer(1,20))
+
+story.append(Paragraph("1. Purpose", heading))
+story.append(Paragraph(
+"This policy establishes the Anti-Money Laundering (AML), Counter-Terrorist Financing (CTF) and Sanctions compliance framework "
+"for BEAUTYGOXPRESS IMPORT AND EXPORT LIMITED. The objective is to prevent the misuse of the company's payment and wallet "
+"services for money laundering, terrorist financing, proliferation financing or other financial crimes.", body))
+
+story.append(Paragraph("2. Regulatory Framework", heading))
+story.append(Paragraph(
+"The company follows the regulatory requirements and guidance of Hong Kong AML laws including: "
+"Anti-Money Laundering and Counter-Terrorist Financing Ordinance (Cap.615), Drug Trafficking (Recovery of Proceeds) "
+"Ordinance (Cap.405), Organized and Serious Crimes Ordinance (Cap.455), and United Nations (Anti-Terrorism Measures) "
+"Ordinance (Cap.575). The company also follows international standards such as the Financial Action Task Force (FATF) "
+"recommendations.", body))
+
+story.append(Paragraph("3. Scope", heading))
+story.append(Paragraph(
+"This policy applies to all directors, officers, employees, agents, contractors, and partners of "
+"BEAUTYGOXPRESS IMPORT AND EXPORT LIMITED. It covers all services provided by the company including mobile wallet "
+"services, merchant acquiring, payment gateway services, and cross-border payment processing.", body))
+
+story.append(Paragraph("4. AML Governance Structure", heading))
+data = [
+["Role","Responsibilities"],
+["Board of Directors","Oversight of AML framework and approval of policies"],
+["Compliance Officer","Ensures regulatory compliance and policy implementation"],
+["MLRO","Handles suspicious transaction reporting and liaison with authorities"],
+["Operations Team","Implements KYC, transaction monitoring and reporting"]
+]
+
+table = Table(data, colWidths=[2.5*inch,4*inch])
+table.setStyle(TableStyle([
+('GRID',(0,0),(-1,-1),0.5,colors.grey),
+('BACKGROUND',(0,0),(-1,0),colors.lightgrey)
+]))
+story.append(table)
+story.append(Spacer(1,15))
+
+story.append(Paragraph("5. Risk-Based Approach", heading))
+story.append(Paragraph(
+"The company adopts a risk-based approach to identify, assess, and mitigate money laundering and terrorist financing risks. "
+"Risk assessment considers customer risk, geographic risk, product risk, and transaction behavior. Higher risk categories "
+"are subject to enhanced due diligence and monitoring.", body))
+
+story.append(Paragraph("6. Customer Due Diligence (CDD)", heading))
+story.append(Paragraph(
+"The company conducts customer due diligence before establishing a business relationship or allowing wallet functionality. "
+"CDD includes identification, verification, and understanding the nature and purpose of the relationship.", body))
+
+story.append(Paragraph("Individual CDD Requirements:", body))
+story.append(Paragraph(
+"Full legal name, date of birth, nationality, government-issued identification document, and residential address.", body))
+
+story.append(Paragraph("Corporate CDD Requirements:", body))
+story.append(Paragraph(
+"Certificate of incorporation, business registration certificate, directors list, ownership structure, and identification "
+"of ultimate beneficial owners holding 25% or more ownership.", body))
+
+story.append(Paragraph("7. Enhanced Due Diligence (EDD)", heading))
+story.append(Paragraph(
+"Enhanced due diligence is conducted for higher-risk customers such as politically exposed persons (PEPs), "
+"customers from high-risk jurisdictions, and customers with unusually large transaction volumes. "
+"EDD may include additional source-of-funds verification and senior management approval.", body))
+
+story.append(Paragraph("8. Sanctions Screening", heading))
+story.append(Paragraph(
+"The company screens customers and transactions against global sanctions lists including United Nations sanctions lists "
+"and other internationally recognized sanctions programs. Transactions involving sanctioned persons or entities will "
+"be blocked and escalated to the compliance team.", body))
+
+story.append(Paragraph("9. Transaction Monitoring", heading))
+story.append(Paragraph(
+"The company deploys automated transaction monitoring to detect unusual or suspicious transaction patterns such as "
+"structuring, rapid movement of funds, excessive transaction velocity, or abnormal geographic patterns.", body))
+
+story.append(Paragraph("10. Suspicious Transaction Reporting", heading))
+story.append(Paragraph(
+"Employees must report suspicious activity immediately to the MLRO. The MLRO will evaluate the report and determine "
+"whether a Suspicious Transaction Report (STR) should be submitted to the Joint Financial Intelligence Unit.", body))
+
+story.append(Paragraph("11. Record Keeping", heading))
+story.append(Paragraph(
+"Customer identification data, transaction records, and compliance reports must be retained for a minimum period "
+"of five years in accordance with Hong Kong AML regulations.", body))
+
+story.append(Paragraph("12. Staff Training", heading))
+story.append(Paragraph(
+"All relevant staff receive AML/CTF training during onboarding and annually thereafter. Training covers "
+"regulatory obligations, suspicious transaction identification, sanctions compliance, and reporting procedures.", body))
+
+story.append(Paragraph("13. Independent Review", heading))
+story.append(Paragraph(
+"The AML compliance program is subject to periodic independent review or audit to ensure effectiveness "
+"and alignment with regulatory expectations.", body))
+
+story.append(Paragraph("14. Policy Review", heading))
+story.append(Paragraph(
+"This policy is reviewed annually or whenever regulatory requirements change or new financial products are introduced.", body))
+
+story.append(Paragraph("15. Approval", heading))
+story.append(Paragraph(
+"This policy is approved by the Board of Directors of BEAUTYGOXPRESS IMPORT AND EXPORT LIMITED "
+"and becomes effective immediately upon approval.", body))
+
+story.append(PageBreak())
+story.append(Paragraph("Appendix A – Example Transaction Monitoring Red Flags", heading))
+red_flags = [
+["Type","Example Indicator"],
+["Structuring","Multiple small transactions below reporting thresholds"],
+["Velocity","Unusually high number of transactions within short period"],
+["Geographic","Transactions involving high-risk jurisdictions"],
+["Account Behavior","Dormant wallet suddenly processing large transfers"]
+]
+table2 = Table(red_flags, colWidths=[2.5*inch,4*inch])
+table2.setStyle(TableStyle([
+('GRID',(0,0),(-1,-1),0.5,colors.grey),
+('BACKGROUND',(0,0),(-1,0),colors.lightgrey)
+]))
+story.append(table2)
+
+doc = SimpleDocTemplate(file_path, pagesize=A4)
+doc.build(story)
+
+file_path
